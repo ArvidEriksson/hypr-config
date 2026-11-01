@@ -10,12 +10,6 @@
 *.tmp
 *~
 
-# Backup trees left behind by KooL's Hyprland-Dots upgrade scripts.
-# Deliberately narrow: swaync/icons/backup.png is a tracked asset, so a
-# broad *backup* pattern would be wrong.
-backup-pre-*/
-LegacyConfigs/
-
 # Logs and unix sockets
 *.log
 *.sock
