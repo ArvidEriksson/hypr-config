@@ -11,7 +11,7 @@ local pending = false
 local function numbered()
     local list = {}
     for _, ws in ipairs(hl.get_workspaces()) do
-        if ws.id > 0 and not ws.special then
+        if type(ws.id) == "number" and ws.id > 0 and not ws.special then
             table.insert(list, ws)
         end
     end
@@ -35,7 +35,7 @@ local function compact()
     -- If you're sitting on an empty workspace in the middle (e.g. you just closed
     -- its last window), wait until you leave it rather than pulling the next
     -- workspace's windows in underneath you.
-    if active and active.id > 0 and active.windows == 0 then
+    if active and type(active.id) == "number" and active.id > 0 and active.windows == 0 then
         for _, ws in ipairs(list) do
             if ws.id > active.id and ws.windows > 0 then return end
         end
@@ -71,7 +71,7 @@ end
 -- Swap the active workspace's windows with the neighbour in `dir` (-1 or +1).
 local function shift(dir)
     local cur = hl.get_active_workspace()
-    if not cur or cur.id <= 0 or cur.windows == 0 then return end
+    if not cur or type(cur.id) ~= "number" or cur.id <= 0 or cur.windows == 0 then return end
     local other = hl.get_workspace(cur.id + dir)
     if not other or other.special or other.windows == 0 then return end
 
